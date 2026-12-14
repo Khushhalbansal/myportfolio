@@ -22,7 +22,8 @@ export async function POST(req: Request) {
 
     const { fullName, email, message } = parsed.data;
     const content = await getPortfolioContent();
-    const recipientEmail = content.profile.email;
+    const recipientEmail =
+      process.env.RESEND_TO_EMAIL || content.profile.email;
 
     let emailSent = false;
     let emailNote: string | undefined;
