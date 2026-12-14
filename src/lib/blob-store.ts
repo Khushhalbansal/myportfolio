@@ -1,10 +1,15 @@
 import crypto from "crypto";
 import { del, get, list, put } from "@vercel/blob";
 import { DEFAULT_PORTFOLIO_CONTENT } from "./portfolio-defaults";
-import type { ContactMessage, PortfolioContent } from "./portfolio-types";
+import type {
+  ChatMessage,
+  ContactMessage,
+  PortfolioContent,
+} from "./portfolio-types";
 
 const CONTENT_PATH = "portfolio/content.json";
 const MESSAGES_PREFIX = "messages/";
+const CHAT_PREFIX = "chat/";
 const MEDIA_PREFIX = "media/";
 
 function hasBlobToken(): boolean {
@@ -159,4 +164,62 @@ export async function getPublicPortfolioMedia(pathname: string) {
     return null;
   }
   return get(pathname, { access: "private" });
+}
+
+export async function listChatMessages(limit = 60): Promise<ChatMessage[]> {
+  if (!hasBlobToken()) return [];
+  const { blobs } = await list({ prefix: CHAT_PREFIX });
+  const recentBlobs = [...blobs]
+    .sort((a, b) => a.pathname.localeCompare(b.pathname))
+    .slice(-limit);
+  const records = await Promise.all(
+    recentBlobs.map((b) => readPrivateJson<ChatMessage>(b.pathname))
+  );
+  return records
+    .filter((item): item is ChatMessage => item !== null)
+    .sort(
+      (a, b) =>
+        new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    );
+}
+
+export async function saveChatMessage(input: {
+  sessionId: string;
+  username: string;
+  avatar: string;
+  color?: string;
+  country: string;
+  flag: string;
+  content: string;
+}): Promise<ChatMessage> {
+  if (!hasBlobToken()) {
+    throw new Error("BLOB_READ_WRITE_TOKEN is not configured");
+  }
+  const id = crypto.randomUUID();
+  const createdAt = new Date().toISOString();
+  const pathname = `${CHAT_PREFIX}${Date.now()}-${id}.json`;
+  const record: ChatMessage = {
+    id,
+    pathname,
+    sessionId: input.sessionId,
+    username: input.username,
+    avatar: input.avatar,
+    color: input.color,
+    country: input.country,
+    flag: input.flag,
+    content: input.content,
+    createdAt,
+  };
+  await put(pathname, JSON.stringify(record, null, 2), {
+    access: "private",
+    allowOverwrite: false,
+    contentType: "application/json",
+  });
+  return record;
+}
+
+export async function deleteChatMessage(pathname: string): Promise<boolean> {
+  if (!hasBlobToken() || !pathname.startsWith(CHAT_PREFIX)) return false;
+  await del(pathname);
+  return true;
 }

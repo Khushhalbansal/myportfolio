@@ -23,13 +23,22 @@ import { THEME } from "./constants";
 import { getAvatarUrl } from "@/lib/avatar";
 
 const OnlineUsers = () => {
-  const { socket, users: _users, msgs } = useContext(SocketContext);
+  const {
+    socket,
+    users: _users,
+    msgs,
+    currentSessionId,
+    sendChatMessage,
+    updateLocalProfile,
+  } = useContext(SocketContext);
   const users = Array.from(_users.values());
   const [showUserList, setShowUserList] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [isEditingProfile, setIsEditingProfile] = useState(false);
 
-  const currentUser = users.find(u => u.socketId === socket?.id);
+  const currentUser = users.find(
+    (u) => (socket?.id && u.socketId === socket.id) || u.id === currentSessionId
+  );
   const { playSendSound, playReceiveSound } = useSounds();
   const prevMsgsLength = useRef(msgs.length);
 
@@ -82,20 +91,19 @@ const OnlineUsers = () => {
   );
 
   const sendMessage = (msg: string) => {
-    socket?.emit("msg-send", {
-      content: msg,
-    });
+    void sendChatMessage(msg);
   };
 
-  const updateProfile = ({ name, avatar, color }: { name: string; avatar: string, color?: string }) => {
-    socket?.emit("update-user", {
-      username: name,
-      avatar,
-      color
-    });
-    localStorage.setItem("username", name);
-    localStorage.setItem("avatar", avatar);
-    if (color) localStorage.setItem("color", color);
+  const updateProfile = ({
+    name,
+    avatar,
+    color,
+  }: {
+    name: string;
+    avatar: string;
+    color?: string;
+  }) => {
+    updateLocalProfile({ name, avatar, color });
   };
 
   const isSingleUser = users.length <= 1;

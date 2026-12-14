@@ -3,7 +3,11 @@ import React from "react";
 import AdminDashboard from "@/components/admin/admin-dashboard";
 import AdminLogin from "@/components/admin/admin-login";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { getPortfolioContent, listContactMessages } from "@/lib/blob-store";
+import {
+  getPortfolioContent,
+  listChatMessages,
+  listContactMessages,
+} from "@/lib/blob-store";
 
 export const dynamic = "force-dynamic";
 
@@ -21,12 +25,17 @@ export default async function AdminPage() {
     return <AdminLogin />;
   }
 
-  const [content, messages] = await Promise.all([
+  const [content, messages, chatMessages] = await Promise.all([
     getPortfolioContent(),
     listContactMessages(),
+    listChatMessages(100),
   ]);
 
   return (
-    <AdminDashboard initialContent={content} initialMessages={messages} />
+    <AdminDashboard
+      initialContent={content}
+      initialMessages={messages}
+      initialChatMessages={chatMessages}
+    />
   );
 }

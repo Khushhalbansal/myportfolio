@@ -61,3 +61,16 @@ export type ContactMessage = {
   emailSent: boolean;
   emailNote?: string;
 };
+
+export type ChatMessage = {
+  id: string;
+  pathname: string;
+  sessionId: string;
+  flag: string;
+  country: string;
+  username: string;
+  avatar: string;
+  color?: string;
+  content: string;
+  createdAt: string;
+};

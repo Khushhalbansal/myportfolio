@@ -74,7 +74,7 @@ export const EditProfileModal = ({
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
         transition={{ type: "spring", bounce: 0.2, duration: 0.3 }}
         className={cn(
-          "w-[400px] h-[600px] max-h-[85vh] p-4 rounded-xl shadow-2xl flex flex-col",
+          "w-[92vw] max-w-[400px] h-[600px] max-h-[85vh] p-4 rounded-xl shadow-2xl flex flex-col",
           "bg-white dark:bg-[#2b2d31] border border-white/10",
           "ring-1 ring-black/5 dark:ring-white/10"
         )}

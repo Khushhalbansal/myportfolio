@@ -15,6 +15,7 @@ import {
   LogOut,
   Mail,
   MailOpen,
+  MessageSquare,
   Plus,
   Save,
   Trash2,
@@ -35,6 +36,7 @@ import {
 } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
 import type {
+  ChatMessage,
   ContactMessage,
   PortfolioContent,
   PortfolioExperience,
@@ -44,6 +46,7 @@ import type {
 interface AdminDashboardProps {
   initialContent: PortfolioContent;
   initialMessages: ContactMessage[];
+  initialChatMessages: ChatMessage[];
 }
 
 function splitCommaList(value: string): string[] {
@@ -63,9 +66,12 @@ function splitLineList(value: string): string[] {
 export default function AdminDashboard({
   initialContent,
   initialMessages,
+  initialChatMessages,
 }: AdminDashboardProps) {
   const [content, setContent] = useState<PortfolioContent>(initialContent);
   const [messages, setMessages] = useState<ContactMessage[]>(initialMessages);
+  const [chatMessages, setChatMessages] =
+    useState<ChatMessage[]>(initialChatMessages);
   const [saving, setSaving] = useState(false);
   const [uploadingKey, setUploadingKey] = useState<string | null>(null);
   const { toast } = useToast();
@@ -170,6 +176,25 @@ export default function AdminDashboard({
       toast({
         title: "Error",
         description: "Could not delete message.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const removeChatMessage = async (msg: ChatMessage) => {
+    try {
+      const res = await fetch("/api/admin/chat", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pathname: msg.pathname }),
+      });
+      if (!res.ok) throw new Error("Delete failed");
+      setChatMessages((prev) => prev.filter((m) => m.id !== msg.id));
+      toast({ title: "Deleted", description: "#general message removed." });
+    } catch {
+      toast({
+        title: "Error",
+        description: "Could not delete chat message.",
         variant: "destructive",
       });
     }
@@ -301,6 +326,10 @@ export default function AdminDashboard({
           <TabsTrigger value="experience" className="gap-2">
             <Briefcase className="w-4 h-4" />
             Experience ({content.experience.length})
+          </TabsTrigger>
+          <TabsTrigger value="chat" className="gap-2">
+            <MessageSquare className="w-4 h-4" />
+            #general ({chatMessages.length})
           </TabsTrigger>
         </TabsList>
 
@@ -989,6 +1018,47 @@ export default function AdminDashboard({
               </CardContent>
             </Card>
           ))}
+        </TabsContent>
+
+        {/* ---------------- #GENERAL CHAT MODERATION ---------------- */}
+        <TabsContent value="chat" className="space-y-4">
+          {chatMessages.length === 0 ? (
+            <Card className="bg-zinc-950/70 border-zinc-800">
+              <CardContent className="py-12 text-center text-zinc-400">
+                No messages in #general discussion room yet.
+              </CardContent>
+            </Card>
+          ) : (
+            [...chatMessages].reverse().map((msg) => (
+              <Card key={msg.id} className="bg-zinc-950/80 border-zinc-800">
+                <CardHeader className="pb-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <CardTitle className="text-base">
+                        {msg.flag} {msg.username}
+                      </CardTitle>
+                      <CardDescription className="text-xs">
+                        {new Date(msg.createdAt).toLocaleString()}
+                      </CardDescription>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="destructive"
+                      onClick={() => removeChatMessage(msg)}
+                      title="Delete chat message"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-zinc-200 whitespace-pre-wrap">
+                    {msg.content}
+                  </p>
+                </CardContent>
+              </Card>
+            ))
+          )}
         </TabsContent>
       </Tabs>
 
