@@ -16,8 +16,8 @@ export default function ProjectsClient({
   const visibleProjects = projects.filter((p) => p.visible);
 
   return (
-    <div className="container mx-auto px-4 md:px-[50px] xl:px-[150px] text-zinc-300 h-full pb-20">
-      <h1 className="text-4xl mt-[100px] mb-[50px]">Projects</h1>
+    <div className="container mx-auto px-4 md:px-[50px] xl:px-[150px] text-zinc-300 h-full pt-28 pb-20">
+      <h1 className="text-4xl mb-10">Projects</h1>
       <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10 place-items-center">
         {visibleProjects.map((project) => {
           const images =

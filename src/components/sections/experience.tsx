@@ -102,7 +102,12 @@ const ExperienceCard = ({
                     <img
                       src={icon}
                       alt={label}
-                      className="w-3.5 h-3.5 object-contain opacity-80"
+                      className={cn(
+                        "w-3.5 h-3.5 object-contain opacity-85",
+                        ["github", "nextjs", "express", "vercel"].includes(
+                          skillName.toLowerCase()
+                        ) && "dark:invert"
+                      )}
                     />
                   )}
                   {label}

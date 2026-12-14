@@ -99,7 +99,7 @@ using use = useUsing("use")`,
     label: "Tailwind",
     shortDescription: "writing CSS by not writing CSS, kinda unhinged 🌪️😈",
     color: "#38bdf8",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-plain.svg",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
   },
   [SkillNames.NODEJS]: {
     id: 9,

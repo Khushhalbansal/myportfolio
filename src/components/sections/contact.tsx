@@ -17,7 +17,7 @@ const ContactSection = ({ email = config.email }: { email?: string }) => {
     <SectionWrapper id="contact" className="min-h-screen max-w-7xl mx-auto py-16 md:py-0 pb-24">
       <SectionHeader
         id="contact"
-        className="relative mb-8 md:mb-14"
+        className="static top-0 mb-8 md:mb-14"
         title={
           <>
             LET&apos;S WORK <br />

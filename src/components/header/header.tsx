@@ -22,7 +22,7 @@ const Header = ({ loader }: HeaderProps) => {
     <motion.header
       className={cn(
         styles.header,
-        "transition-colors delay-100 duration-500 ease-in z-[1000]"
+        "transition-colors delay-100 duration-500 ease-in z-40"
       )}
       style={{
         background: isActive ? "hsl(var(--background) / .8)" : "transparent",
@@ -51,9 +51,9 @@ const Header = ({ loader }: HeaderProps) => {
         <Link href="/" className="flex items-center min-w-0 flex-shrink">
           <Button
             variant={"link"}
-            className="text-sm sm:text-md px-1 sm:px-4 truncate max-w-[165px] sm:max-w-none justify-start"
+            className="text-sm sm:text-md px-1 sm:px-4 max-w-[225px] sm:max-w-none justify-start"
           >
-            {config.author}
+            <span className="truncate">{config.author}</span>
           </Button>
         </Link>
 

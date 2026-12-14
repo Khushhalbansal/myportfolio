@@ -1,7 +1,9 @@
 .header {
-  z-index: 9;
+  z-index: 40;
   // background-color: hsl(var(--background) / .8);
   position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
   box-sizing: border-box;
   padding: 15px;
