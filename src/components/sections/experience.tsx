@@ -1,4 +1,6 @@
-import { EXPERIENCE, SkillNames, SKILLS } from "@/data/constants";
+import { SkillNames, SKILLS } from "@/data/constants";
+import { DEFAULT_PORTFOLIO_CONTENT } from "@/lib/portfolio-defaults";
+import type { PortfolioExperience } from "@/lib/portfolio-types";
 import { SectionHeader } from "./section-header";
 import { Badge } from "../ui/badge";
 import { cn } from "@/lib/utils";
@@ -6,11 +8,13 @@ import SectionWrapper from "../ui/section-wrapper";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const ExperienceSection = () => {
+const ExperienceSection = ({
+  experience = DEFAULT_PORTFOLIO_CONTENT.experience,
+}: {
+  experience?: PortfolioExperience[];
+}) => {
   return (
-    <SectionWrapper
-      className="flex flex-col items-center justify-center min-h-[120vh] py-20 z-10"
-    >
+    <SectionWrapper className="flex flex-col items-center justify-center min-h-[120vh] py-20 z-10">
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="experience"
@@ -20,10 +24,9 @@ const ExperienceSection = () => {
         />
 
         <div className="flex flex-col gap-8 md:gap-12 relative">
-          {/* Connector Line - simplified to a subtle border */}
           <div className="absolute left-8 md:left-1/2 top-4 bottom-4 w-px bg-border hidden md:block -translate-x-1/2" />
 
-          {EXPERIENCE.map((exp, index) => (
+          {experience.map((exp, index) => (
             <div key={exp.id} className="relative">
               <ExperienceCard experience={exp} index={index} />
             </div>
@@ -38,7 +41,7 @@ const ExperienceCard = ({
   experience,
   index,
 }: {
-  experience: (typeof EXPERIENCE)[0];
+  experience: PortfolioExperience;
   index: number;
 }) => {
   return (
@@ -69,7 +72,10 @@ const ExperienceCard = ({
                 {experience.company}
               </div>
             </div>
-            <Badge variant="secondary" className="w-fit font-mono text-xs font-normal">
+            <Badge
+              variant="secondary"
+              className="w-fit font-mono text-xs font-normal"
+            >
               {experience.startDate} - {experience.endDate}
             </Badge>
           </div>
@@ -84,18 +90,22 @@ const ExperienceCard = ({
           <div className="flex flex-wrap gap-2">
             {experience.skills.map((skillName) => {
               const skill = SKILLS[skillName as SkillNames];
+              const label = skill?.label || skillName;
+              const icon = skill?.icon;
               return (
                 <Badge
                   key={skillName}
                   variant="outline"
                   className="gap-2 text-xs font-normal bg-secondary/30 hover:bg-secondary/50 transition-colors border-transparent"
                 >
-                  <img
-                    src={skill.icon}
-                    alt={skill.label}
-                    className="w-3.5 h-3.5 object-contain opacity-80"
-                  />
-                  {skill.label}
+                  {icon && (
+                    <img
+                      src={icon}
+                      alt={label}
+                      className="w-3.5 h-3.5 object-contain opacity-80"
+                    />
+                  )}
+                  {label}
                 </Badge>
               );
             })}

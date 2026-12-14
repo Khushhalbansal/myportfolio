@@ -14,11 +14,16 @@ import { usePreloader } from "../preloader";
 import { BlurIn, BoxReveal } from "../reveal-animations";
 import ScrollDownIcon from "../scroll-down-icon";
 import { SiGithub, SiLinkedin, SiX } from "react-icons/si";
-import { config } from "@/data/config";
+import { DEFAULT_PORTFOLIO_CONTENT } from "@/lib/portfolio-defaults";
+import type { PortfolioProfile } from "@/lib/portfolio-types";
 
 import SectionWrapper from "../ui/section-wrapper";
 
-const HeroSection = () => {
+const HeroSection = ({
+  profile = DEFAULT_PORTFOLIO_CONTENT.profile,
+}: {
+  profile?: PortfolioProfile;
+}) => {
   const { isLoading } = usePreloader();
 
   return (
@@ -34,8 +39,8 @@ const HeroSection = () => {
         >
           {isLoading ? (
             <div className="sr-only">
-              <h1>Khushhal Bansal — Khushhal Kumar Bansal Portfolio</h1>
-              <p>A Full Stack Web Developer</p>
+              <h1>Khushhal Bansal — {profile.name} Portfolio</h1>
+              <p>{profile.heroSubtitle}</p>
             </div>
           ) : (
             <div className="flex flex-col">
@@ -47,7 +52,7 @@ const HeroSection = () => {
                       "cursor-default font-display sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
                     )}
                   >
-                    Hi, I am
+                    {profile.heroGreeting}
                     <br className="md:hidden" />
                   </p>
                 </BlurIn>
@@ -62,9 +67,9 @@ const HeroSection = () => {
                           "cursor-default text-edge-outline font-display "
                         )}
                       >
-                        {config.author.split(" ")[0]}
+                        {profile.heroTitleFirst}
                         <br className="md:block hidden" />
-                        {config.author.split(" ")[1]}
+                        {profile.heroTitleSecond}
                       </h1>
                     </TooltipTrigger>
                     <TooltipContent
@@ -75,7 +80,6 @@ const HeroSection = () => {
                     </TooltipContent>
                   </Tooltip>
                 </BlurIn>
-                {/* <div className="md:block hidden bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0 w-screen h-px animate-fade-right animate-glow" /> */}
                 <BlurIn delay={1.2}>
                   <p
                     className={cn(
@@ -83,19 +87,17 @@ const HeroSection = () => {
                       "cursor-default font-display sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
                     )}
                   >
-                    A Full Stack Web Developer
+                    {profile.heroSubtitle}
                   </p>
                 </BlurIn>
               </div>
               <div className="mt-8 flex flex-col gap-3 w-fit">
                 <Link
-                  href={
-                    "https://drive.google.com/file/d/1BIgFnH0sU42krLzbxb4O42X0FeIoC8TZ/view?usp=sharing"
-                  }
+                  href={profile.resumeUrl}
                   target="_blank"
                   className="flex-1"
                 >
-                  <BoxReveal delay={2} width="100%" >
+                  <BoxReveal delay={2} width="100%">
                     <Button className="flex items-center gap-2 w-full">
                       <File size={24} />
                       <p>Resume</p>
@@ -119,16 +121,13 @@ const HeroSection = () => {
                     </TooltipContent>
                   </Tooltip>
                   <div className="flex items-center h-full gap-2">
-                    <Link
-                      href={config.social.twitter}
-                      target="_blank"
-                    >
+                    <Link href={profile.social.twitter} target="_blank">
                       <Button variant={"outline"}>
                         <SiX size={24} />
                       </Button>
                     </Link>
                     <Link
-                      href={config.social.github}
+                      href={profile.social.github}
                       target="_blank"
                       className="cursor-can-hover"
                     >
@@ -137,7 +136,7 @@ const HeroSection = () => {
                       </Button>
                     </Link>
                     <Link
-                      href={config.social.linkedin}
+                      href={profile.social.linkedin}
                       target="_blank"
                       className="cursor-can-hover"
                     >

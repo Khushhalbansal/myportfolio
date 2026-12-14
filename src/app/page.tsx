@@ -1,28 +1,10 @@
-"use client";
-
 import React from "react";
-import SmoothScroll from "@/components/smooth-scroll";
-import { cn } from "@/lib/utils";
-import AnimatedBackground from "@/components/animated-background";
-import SkillsSection from "@/components/sections/skills";
-import ExperienceSection from "@/components/sections/experience";
-import ProjectsSection from "@/components/sections/projects";
-import ContactSection from "@/components/sections/contact";
-import HeroSection from "@/components/sections/hero";
+import PortfolioHome from "@/components/portfolio-home";
+import { getPortfolioContent } from "@/lib/blob-store";
 
-function MainPage() {
-  return (
-    <SmoothScroll>
-      <AnimatedBackground />
-      <main className={cn("bg-slate-100 dark:bg-transparent canvas-overlay-mode")}>
-        <HeroSection />
-        <SkillsSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <ContactSection />
-      </main>
-    </SmoothScroll>
-  );
+export const dynamic = "force-dynamic";
+
+export default async function MainPage() {
+  const content = await getPortfolioContent();
+  return <PortfolioHome content={content} />;
 }
-
-export default MainPage;
