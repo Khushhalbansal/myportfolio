@@ -10,20 +10,31 @@ import AppOverlays from "@/components/app-overlays";
 import { Providers } from "@/components/providers";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(config.site),
   title: config.title,
   description: config.description.long,
   keywords: config.keywords,
-  authors: [{ name: config.author }],
+  authors: [
+    { name: "Khushhal Bansal", url: config.site },
+    { name: config.author, url: config.site },
+  ],
+  creator: "Khushhal Bansal",
+  publisher: "Khushhal Bansal",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: config.title,
     description: config.description.short,
     url: config.site,
+    siteName: "Khushhal Bansal Portfolio",
+    locale: "en_US",
     images: [
       {
         url: config.ogImg,
         width: 800,
         height: 600,
-        alt: "Portfolio preview",
+        alt: "Khushhal Bansal Portfolio Preview",
       },
     ],
     type: "website",
@@ -32,12 +43,55 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: config.title,
     description: config.description.short,
+    creator: "@khushhalbansal",
     images: [config.ogImg],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${config.site}/#person`,
+      name: "Khushhal Bansal",
+      alternateName: ["Khushhal Kumar Bansal", "Khushhalbansal"],
+      url: config.site,
+      image: `${config.site}/assets/me.jpg`,
+      email: config.email,
+      jobTitle: "Full Stack Web Developer",
+      description: config.description.long,
+      sameAs: [
+        config.social.github,
+        config.social.linkedin,
+        config.social.twitter,
+        config.social.instagram,
+        config.alternateSite,
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${config.site}/#website`,
+      url: config.site,
+      name: "Khushhal Bansal Portfolio",
+      alternateName: "Khushhal Kumar Bansal Portfolio",
+      description: config.description.short,
+      publisher: {
+        "@id": `${config.site}/#person`,
+      },
+    },
+  ],
 };
 
 const inter = Inter({
@@ -59,6 +113,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={[inter.variable, archivoBlack.variable, "font-display"].join(" ")} suppressHydrationWarning>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <Script
           defer
           src={process.env.UMAMI_DOMAIN}

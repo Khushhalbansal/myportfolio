@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const post = getBlogPost(params.slug);
   return {
-    title: `${post.metadata.title} | Portfolio`,
+    title: `${post.metadata.title} | Khushhal Bansal`,
     description: post.metadata.summary,
   };
 }

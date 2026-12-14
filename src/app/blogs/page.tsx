@@ -7,8 +7,8 @@ import { CalendarDays, User } from "lucide-react";
 import RevealAnimation from "@/components/reveal-animations";
 
 export const metadata = {
-  title: "Blog | Portfolio",
-  description: "Thoughts, tutorials, and updates from the space.",
+  title: "Blog | Khushhal Bansal Portfolio",
+  description: "Thoughts, tutorials, and updates from Khushhal Bansal.",
 };
 
 export default function BlogPage() {

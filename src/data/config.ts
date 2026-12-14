@@ -1,36 +1,39 @@
 const config = {
-  title: "Khushhal Bansal | Engineering the Future with Code",
+  title: "Khushhal Bansal Portfolio | Full Stack Web Developer",
   description: {
-  long: "Explore the portfolio of Khushhal Kumar Bansal, a computer science undergraduate and creative web developer focused on building interactive and visually engaging web experiences. With a strong foundation in modern web technologies and a passion for creative design.",
-  short:
-    "Discover the portfolio of Khushhal Kumar Bansal, a creative web developer and computer science student building interactive frontend experiences.",
-},
+    long: "Official portfolio of Khushhal Bansal (Khushhal Kumar Bansal), a Computer Science undergraduate and Full Stack Web Developer building interactive 3D, React, and Next.js web experiences.",
+    short:
+      "Official portfolio of Khushhal Bansal (Khushhal Kumar Bansal), Full Stack Web Developer building interactive 3D and Next.js web experiences.",
+  },
 
   keywords: [
+    "Khushhal Bansal",
+    "Khushhal Bansal portfolio",
     "Khushhal Kumar Bansal",
-    "portfolio",
-    "web developer",
-    "creative technologist",
-    "web development",
-    "3D animations",
-    "interactive websites",
-    "Coding Ducks",
-    "computer science student",
-    "Ghostchat",
-    "web design",
+    "Khushhal Kumar Bansal portfolio",
+    "Khushhalbansal",
+    "Full Stack Web Developer",
+    "creative web developer",
+    "3D portfolio",
+    "Next.js developer",
+    "React developer",
+    "TypeScript",
+    "Story Spark AI",
+    "Bideros",
+    "Career Pilot",
+    "Civitas Portal",
     "GSAP",
-    "React",
-    "Next.js",
-    "JavaScript",
     "Framer Motion",
+    "Tailwind CSS",
   ],
   author: "Khushhal Kumar Bansal",
   email: "khushhal12196@gmail.com",
-  site: "https://khushhalkumarbansal.site",
+  site: process.env.NEXT_PUBLIC_SITE_URL || "https://khushhal-bansal-portfolio.vercel.app",
+  alternateSite: "https://solution-challege-code-404.web.app",
 
   // for github stars button
   githubUsername: "Khushhalbansal",
-  githubRepo: "3d-portfolio",
+  githubRepo: "myportfolio",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";

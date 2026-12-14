@@ -32,7 +32,12 @@ const HeroSection = () => {
             "pt-28 sm:pb-16 md:p-20 lg:p-24 xl:p-28"
           )}
         >
-          {!isLoading && (
+          {isLoading ? (
+            <div className="sr-only">
+              <h1>Khushhal Bansal — Khushhal Kumar Bansal Portfolio</h1>
+              <p>A Full Stack Web Developer</p>
+            </div>
+          ) : (
             <div className="flex flex-col">
               <div>
                 <BlurIn delay={0.7}>
