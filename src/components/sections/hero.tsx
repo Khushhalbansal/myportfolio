@@ -69,6 +69,10 @@ const HeroSection = ({
                         {profile.heroTitleFirst}
                         <br />
                         {profile.heroTitleSecond}
+                        <span className="sr-only">
+                          {" "}
+                          — Khushhal Bansal (Khushhal Kumar Bansal) Portfolio
+                        </span>
                       </h1>
                     </TooltipTrigger>
                     <TooltipContent

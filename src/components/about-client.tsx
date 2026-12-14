@@ -154,7 +154,10 @@ export default function AboutClient({
             className="p-6 md:p-10 border-[.5px] rounded-md border-zinc-600"
             style={{ backdropFilter: "blur(2px)" }}
           >
-            <h1 className="text-3xl mb-10 lg:md-20">About me</h1>
+            <h1 className="text-3xl mb-10 lg:md-20">
+              About Khushhal Bansal{" "}
+              <span className="sr-only">(Khushhal Kumar Bansal)</span>
+            </h1>
             <p className="mb-10 text-roboto">{profile.aboutBio}</p>
             <p className="mb-10">{profile.aboutHobbies}</p>
             <h2 className="text-3xl mb-10 lg:md-20">Stuff I use</h2>

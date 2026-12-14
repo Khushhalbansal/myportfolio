@@ -37,6 +37,19 @@ const ProjectsSection = ({
           <ProjectModal key={project.id} project={project} />
         ))}
       </div>
+      <div className="sr-only">
+        {visibleProjects.map((project) => (
+          <article key={`seo-${project.id}`}>
+            <h3>{project.title}</h3>
+            <p>{project.category}</p>
+            <p>{project.description}</p>
+            {project.live && <a href={project.live}>{project.title} Live</a>}
+            {project.github && (
+              <a href={project.github}>{project.title} GitHub</a>
+            )}
+          </article>
+        ))}
+      </div>
     </SectionWrapper>
   );
 };

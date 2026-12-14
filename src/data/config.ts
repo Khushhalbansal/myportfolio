@@ -1,5 +1,5 @@
 const config = {
-  title: "Khushhal Bansal Portfolio | Full Stack Web Developer",
+  title: "Khushhal Bansal | Khushhal Kumar Bansal — Portfolio",
   description: {
     long: "Official portfolio of Khushhal Bansal (Khushhal Kumar Bansal), a Computer Science undergraduate and Full Stack Web Developer building interactive 3D, React, and Next.js web experiences.",
     short:

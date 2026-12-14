@@ -1,6 +1,6 @@
 # 🚀 Khushhal Bansal - Portfolio
 
-**Live Website:** [https://solution-challege-code-404.web.app](https://solution-challege-code-404.web.app)
+**Live Website:** [https://khushhal-bansal-portfolio.vercel.app](https://khushhal-bansal-portfolio.vercel.app) (also hosted on [Firebase](https://solution-challege-code-404.web.app))
 
 Welcome to the repository for my personal portfolio website! This is where I showcase my skills, projects, and a bit of my personality through jaw-dropping 3D animations, slick interactions, and fluid motion. If you're into creative web design, you're in the right place.
 

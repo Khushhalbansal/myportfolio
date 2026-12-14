@@ -4,6 +4,15 @@ import { getPortfolioContent } from "@/lib/blob-store";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "Contact Khushhal Bansal (Khushhal Kumar Bansal) | Portfolio",
+  description:
+    "Get in touch with Khushhal Bansal (Khushhal Kumar Bansal) for full stack web development, collaborations, and internships.",
+  alternates: {
+    canonical: "/contact",
+  },
+};
+
 export default async function ContactPage() {
   const { profile } = await getPortfolioContent();
 
