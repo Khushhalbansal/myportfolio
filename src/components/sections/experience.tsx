@@ -14,7 +14,7 @@ const ExperienceSection = ({
   experience?: PortfolioExperience[];
 }) => {
   return (
-    <SectionWrapper className="flex flex-col items-center justify-center min-h-[120vh] py-20 z-10">
+    <SectionWrapper className="flex flex-col items-center justify-center min-h-0 md:min-h-[120vh] py-16 md:py-20 z-10">
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="experience"

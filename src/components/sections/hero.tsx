@@ -27,14 +27,14 @@ const HeroSection = ({
   const { isLoading } = usePreloader();
 
   return (
-    <SectionWrapper id="hero" className={cn("relative w-full h-screen")}>
+    <SectionWrapper id="hero" className={cn("relative w-full min-h-[100dvh] h-auto md:h-screen")}>
       <div className="grid md:grid-cols-2">
         <div
           className={cn(
-            "h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
+            "min-h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
             "col-span-1",
-            "flex flex-col justify-start md:justify-center items-center md:items-start",
-            "pt-28 sm:pb-16 md:p-20 lg:p-24 xl:p-28"
+            "flex flex-col justify-center items-center md:items-start",
+            "px-4 pt-24 pb-24 sm:px-8 md:p-20 lg:p-24 xl:p-28"
           )}
         >
           {isLoading ? (
@@ -43,17 +43,16 @@ const HeroSection = ({
               <p>{profile.heroSubtitle}</p>
             </div>
           ) : (
-            <div className="flex flex-col">
-              <div>
+            <div className="flex flex-col items-center md:items-start w-full">
+              <div className="text-center md:text-left">
                 <BlurIn delay={0.7}>
                   <p
                     className={cn(
-                      "md:self-start mt-4 font-thin text-md text-slate-500 dark:text-zinc-400",
-                      "cursor-default font-display sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
+                      "md:self-start mt-4 font-thin text-base text-slate-500 dark:text-zinc-400",
+                      "cursor-default font-display sm:text-xl md:text-xl bg-clip-text"
                     )}
                   >
                     {profile.heroGreeting}
-                    <br className="md:hidden" />
                   </p>
                 </BlurIn>
 
@@ -62,13 +61,13 @@ const HeroSection = ({
                     <TooltipTrigger asChild>
                       <h1
                         className={cn(
-                          "-ml-[6px] leading-none font-thin text-transparent text-slate-800 text-left",
-                          "font-thin text-7xl md:text-7xl lg:text-8xl xl:text-9xl",
-                          "cursor-default text-edge-outline font-display "
+                          "md:-ml-[6px] leading-none font-thin text-transparent text-slate-800 text-center md:text-left",
+                          "text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl",
+                          "cursor-default text-edge-outline font-display break-words"
                         )}
                       >
                         {profile.heroTitleFirst}
-                        <br className="md:block hidden" />
+                        <br />
                         {profile.heroTitleSecond}
                       </h1>
                     </TooltipTrigger>
@@ -83,15 +82,15 @@ const HeroSection = ({
                 <BlurIn delay={1.2}>
                   <p
                     className={cn(
-                      "md:self-start md:mt-4 font-thin text-md text-slate-500 dark:text-zinc-400",
-                      "cursor-default font-display sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
+                      "md:self-start mt-3 md:mt-4 font-thin text-base text-slate-500 dark:text-zinc-400",
+                      "cursor-default font-display sm:text-xl md:text-xl bg-clip-text"
                     )}
                   >
                     {profile.heroSubtitle}
                   </p>
                 </BlurIn>
               </div>
-              <div className="mt-8 flex flex-col gap-3 w-fit">
+              <div className="mt-8 flex flex-col gap-3 w-fit items-center md:items-start">
                 <Link
                   href={profile.resumeUrl}
                   target="_blank"

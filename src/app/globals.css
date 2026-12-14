@@ -69,9 +69,19 @@ body {
     @apply border-border;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
   body {
     @apply bg-background text-foreground;
   }
+}
+
+.spline-mobile-safe canvas {
+  touch-action: pan-y !important;
 }
 
 @layer utilities {

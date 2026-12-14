@@ -18,13 +18,13 @@ export default function ProjectsClient({
   return (
     <div className="container mx-auto px-4 md:px-[50px] xl:px-[150px] text-zinc-300 h-full pb-20">
       <h1 className="text-4xl mt-[100px] mb-[50px]">Projects</h1>
-      <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 place-content-around">
+      <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10 place-items-center">
         {visibleProjects.map((project) => {
           const images =
             project.screenshots.length > 0 ? project.screenshots : [project.src];
           return (
             <li
-              className="w-[300px] min-h-[400px] border-[.5px] rounded-md border-zinc-600 flex flex-col justify-between"
+              className="w-full max-w-[340px] min-h-[400px] border-[.5px] rounded-md border-zinc-600 flex flex-col justify-between"
               key={project.id}
               style={{ backdropFilter: "blur(2px)" }}
             >

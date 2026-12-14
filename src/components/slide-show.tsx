@@ -26,8 +26,13 @@ const SlideShow = ({ images }: { images: string[] }) => {
         perPage: 1,
         start: 0,
         rewind: true,
-        padding: {left:'3rem',right:'3rem'},
+        padding: { left: "3rem", right: "3rem" },
         gap: "1rem",
+        breakpoints: {
+          640: {
+            padding: { left: "0.5rem", right: "0.5rem" },
+          },
+        },
       }}
       hasTrack={false}
     >
@@ -60,9 +65,8 @@ const SlideShow = ({ images }: { images: string[] }) => {
                   )}
                 </AnimatePresence>
               </DialogTrigger>
-              <DialogContent className="min-w-[90vw] h-[90vh] bg-transparent outline-none border-none p-0 m-0">
+              <DialogContent className="w-[94vw] max-w-4xl max-h-[90dvh] bg-transparent outline-none border-none p-2 m-0">
                 <DialogHeader className="w-full">
-                  {/* <DialogTitle>Are you absolutely sure?</DialogTitle> */}
                   <DialogDescription>
                     {image.split("/").pop()}
                   </DialogDescription>
@@ -72,8 +76,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
                   alt="screenshot"
                   width={1000}
                   height={1000}
-                  className="w-full"
-                  style={{ objectFit: "contain", width: "100vw" }}
+                  className="w-full max-h-[78dvh] object-contain rounded-lg"
                 />
               </DialogContent>
             </Dialog>

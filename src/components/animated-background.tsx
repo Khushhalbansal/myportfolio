@@ -418,24 +418,36 @@ const AnimatedBackground = () => {
 
   // Reveal keyboard on load/route change
   useEffect(() => {
-    const hash = activeSection === "hero" ? "#" : `#${activeSection}`;
-    router.push("/" + hash, { scroll: false });
+    if (typeof window !== "undefined" && window.location.pathname === "/") {
+      const hash = activeSection === "hero" ? "/" : `/#${activeSection}`;
+      if (window.location.pathname + window.location.hash !== hash) {
+        window.history.replaceState(null, "", hash);
+      }
+    }
 
     if (!splineApp || isLoading || keyboardRevealed) return;
     updateKeyboardTransform();
   }, [splineApp, isLoading, activeSection]);
 
+  const disableMobileCanvasCapture = isMobile && activeSection !== "skills";
+
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <Spline
-        className="w-full h-full fixed"
-        ref={splineContainer}
-        onLoad={(app: Application) => {
-          setSplineApp(app);
-          bypassLoading();
-        }}
-        scene="/assets/skills-keyboard.spline"
-      />
+      <div
+        className={`fixed inset-0 w-full h-full spline-mobile-safe ${
+          disableMobileCanvasCapture ? "pointer-events-none" : ""
+        }`}
+      >
+        <Spline
+          className="w-full h-full"
+          ref={splineContainer}
+          onLoad={(app: Application) => {
+            setSplineApp(app);
+            bypassLoading();
+          }}
+          scene="/assets/skills-keyboard.spline"
+        />
+      </div>
     </Suspense>
   );
 };

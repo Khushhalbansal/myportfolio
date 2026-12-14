@@ -115,15 +115,17 @@ export default function AboutClient({
                   src="/assets/me.jpg"
                 />
               </div>
-              <div className="flex flex-col gap-3 lg:items-center ml-10 md:ml-20 lg:ml-0">
-                <p className="text-center text-xl">{profile.name}</p>
+              <div className="flex flex-col gap-2 sm:gap-3 lg:items-center ml-4 sm:ml-8 md:ml-20 lg:ml-0">
+                <p className="text-left lg:text-center text-lg sm:text-xl">
+                  {profile.name}
+                </p>
                 <div className="text-xs bg-zinc-700 w-fit px-3 py-1 rounded-full">
                   {profile.aboutRole}
                 </div>
               </div>
             </div>
-            <div className="hidden lg:block">
-              <hr className="my-10 border-zinc-600" />
+            <div className="mt-6 lg:mt-0">
+              <hr className="my-6 lg:my-10 border-zinc-600" />
               <ul className="flex flex-col gap-3">
                 {contactLinks.map((link) => (
                   <li key={link.name}>
@@ -149,7 +151,7 @@ export default function AboutClient({
         </aside>
         <main className="basis-3/4 w-full max-w-[700px]">
           <div
-            className="p-10 border-[.5px] rounded-md border-zinc-600"
+            className="p-6 md:p-10 border-[.5px] rounded-md border-zinc-600"
             style={{ backdropFilter: "blur(2px)" }}
           >
             <h1 className="text-3xl mb-10 lg:md-20">About me</h1>
@@ -172,6 +174,9 @@ export default function AboutClient({
                     rewind: true,
                     easing: "cubic-bezier(0.25, 1, 0.5, 1)",
                     arrows: false,
+                    breakpoints: {
+                      640: { perPage: 3 },
+                    },
                   }}
                   aria-label="Tools I use"
                 >

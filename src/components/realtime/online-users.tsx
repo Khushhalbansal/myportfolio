@@ -114,7 +114,7 @@ const OnlineUsers = () => {
           <Button
             variant="ghost"
             className={cn(
-              "mr-4 h-11 w-12 shadow-lg transition-all duration-300 z-50 p-0",
+              "h-9 w-10 sm:h-11 sm:w-12 shadow-lg transition-all duration-300 z-50 p-0",
               "bg-background/20 hover:bg-background/80 backdrop-blur-sm border-2 border-white/30 rounded-lg",
               !isOpen && unreads > 0 && "animate-pulse border-green-500/50"
             )}
@@ -147,7 +147,7 @@ const OnlineUsers = () => {
         </PopoverTrigger>
         <PopoverContent
           className={cn(
-            "w-80 min-h-[400px] sm:w-96 p-0 border-none shadow-2xl overflow-hidden rounded-xl mr-4 mb-4 flex flex-col",
+            "w-[calc(100vw-2rem)] max-w-sm min-h-[380px] sm:w-96 p-0 border-none shadow-2xl overflow-hidden rounded-xl mx-4 sm:mr-4 mb-4 flex flex-col",
             THEME.bg.primary,
             THEME.text.primary
           )}
